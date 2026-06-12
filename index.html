@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reset — A Guide for Hard Days</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1c1a18;
+    --paper: #f7f4ef;
+    --warm-mid: #e8e2d9;
+    --accent: #7a5c3e;
+    --accent-light: #c4a882;
+    --muted: #8c8279;
+    --gold: #b8986a;
+    --red-earth: #8b4a3a;
+    --sage: #5a6e58;
+    --slate: #4a5568;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    padding: 60px 40px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--warm-mid);
+  }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .header-desc {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* NAV TABS */
+  .tab-nav {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 40px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--warm-mid);
+  }
+
+  .tab-btn {
+    background: none;
+    border: 1px solid var(--warm-mid);
+    border-radius: 2px;
+    padding: 7px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* MAIN CONTENT */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  .section {
+    display: none;
+    padding-top: 48px;
+  }
+
+  .section.visible {
+    display: block;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .section-intro {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.75;
+  }
+
+  /* CARDS */
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .card {
+    border: 1px solid var(--warm-mid);
+    border-radius: 3px;
+    padding: 28px 32px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent-light);
+  }
+
+  .card.zen::before { background: var(--sage); }
+  .card.stoic::before { background: var(--slate); }
+  .card.buddhist::before { background: var(--gold); }
+  .card.tao::before { background: var(--accent); }
+  .card.existential::before { background: var(--red-earth); }
+
+  .card-source {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 12px;
+  }
+
+  .card.zen .card-source { color: var(--sage); }
+  .card.stoic .card-source { color: var(--slate); }
+  .card.buddhist .card-source { color: var(--gold); }
+  .card.tao .card-source { color: var(--accent); }
+  .card.existential .card-source { color: var(--red-earth); }
+
+  .card blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .card-author {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .card-insight {
+    font-size: 13.5px;
+    color: #4a4440;
+    line-height: 1.7;
+    padding-top: 14px;
+    border-top: 1px solid var(--warm-mid);
+  }
+
+  /* MANTRA CARDS */
+  .mantra-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .mantra-card {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 3px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: transform 0.15s;
+    position: relative;
+  }
+
+  .mantra-card:hover { transform: translateY(-2px); }
+
+  .mantra-card .mantra-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.45;
+    margin-bottom: 12px;
+    color: #f0ebe4;
+  }
+
+  .mantra-card .mantra-meta {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    opacity: 0.8;
+  }
+
+  .mantra-card.highlight {
+    background: var(--accent);
+  }
+
+  /* BREATH EXERCISE */
+  .breath-box {
+    background: var(--ink);
+    border-radius: 3px;
+    padding: 40px;
+    text-align: center;
+    color: var(--paper);
+    margin-bottom: 24px;
+  }
+
+  .breath-ring {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-light);
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 4s ease-in-out, opacity 1s;
+  }
+
+  .breath-ring.expand { transform: scale(1.5); opacity: 0.9; }
+  .breath-ring.contract { transform: scale(1); opacity: 0.6; }
+
+  .breath-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-style: italic;
+    color: var(--accent-light);
+  }
+
+  .breath-instruction {
+    font-size: 13px;
+    color: #a09080;
+    margin-bottom: 20px;
+  }
+
+  .breath-btn {
+    background: none;
+    border: 1px solid var(--accent-light);
+    color: var(--accent-light);
+    padding: 10px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .breath-btn:hover {
+    background: var(--accent-light);
+    color: var(--ink);
+  }
+
+  /* REFLECTION PROMPTS */
+  .prompts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .prompt-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px 20px;
+    border: 1px solid var(--warm-mid);
+    border-radius: 3px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .prompt-item:hover { border-color: var(--accent-light); }
+
+  .prompt-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--warm-mid);
+    line-height: 1;
+    min-width: 32px;
+  }
+
+  .prompt-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    padding-top: 4px;
+  }
+
+  .prompt-source {
+    font-size: 11px;
+    color: var(--accent-light);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* TWO-COL LAYOUT */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .quote-block {
+    padding: 28px;
+    border: 1px solid var(--warm-mid);
+    border-radius: 3px;
+    background: #fff;
+  }
+
+  .quote-block blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .quote-block .attr {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 40px;
+    border-top: 1px solid var(--warm-mid);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .footer-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--accent-light);
+  }
+
+  /* Dividers */
+  .divider {
+    height: 1px;
+    background: var(--warm-mid);
+    margin: 36px 0;
+  }
+
+  .sub-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 20px;
+    margin-top: 36px;
+  }
+
+  @media (max-width: 640px) {
+    header, .tab-nav, main { padding-left: 20px; padding-right: 20px; }
+    .mantra-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    h1 { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">A Personal Reference · For Difficult Moments</p>
+  <h1>When you need to<br><em>reset.</em></h1>
+  <p class="header-desc">Wisdom from Stoics, Zen masters, Buddhist teachers, Taoist sages, and existential thinkers — organized for the moments you actually need them. Return here whenever you feel off-center.</p>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showSection('work', this)">Work & Overwhelm</button>
+  <button class="tab-btn" onclick="showSection('people', this)">Difficult People</button>
+  <button class="tab-btn" onclick="showSection('presence', this)">Not Being Present</button>
+  <button class="tab-btn" onclick="showSection('failure', this)">Failure & Setbacks</button>
+  <button class="tab-btn" onclick="showSection('anxiety', this)">Anxiety & Control</button>
+  <button class="tab-btn" onclick="showSection('mantras', this)">Core Mantras</button>
+  <button class="tab-btn" onclick="showSection('breath', this)">Reset Practice</button>
+</nav>
+
+<main>
+
+  <!-- WORK & OVERWHELM -->
+  <div class="section visible" id="work">
+    <div class="section-header">
+      <p class="section-label">Stoicism · Zen · Taoism</p>
+      <h2 class="section-title">Work is stressful<br>or overwhelming</h2>
+      <p class="section-intro">When your inbox is a wall, your calendar is suffocating, and you can't see clearly. These remind you that the overwhelm is mostly in your relationship to the work — not the work itself.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card stoic">
+        <p class="card-source">Marcus Aurelius · Stoic Emperor</p>
+        <blockquote>"You have power over your mind, not outside events. Realize this, and you will find strength."</blockquote>
+        <p class="card-author">— Meditations</p>
+        <p class="card-insight">Marcus ran an empire while battling plague, war, and betrayal. He wrote this as a reminder to himself, not advice to others. The overwhelm you feel right now is real — but it lives in your interpretation of the situation, not the situation itself. You can't control the pile. You can control the next action you take.</p>
+      </div>
+
+      <div class="card zen">
+        <p class="card-source">Zen Proverb</p>
+        <blockquote>"Before enlightenment, chop wood, carry water. After enlightenment, chop wood, carry water."</blockquote>
+        <p class="card-insight">The tasks don't change. The relationship to the tasks changes. There is no version of your life without work that needs doing. The question Zen is asking: can you do this next task completely, without the weight of every other task on top of it? One email. One meeting. One decision. Then the next.</p>
+      </div>
+
+      <div class="card stoic">
+        <p class="card-source">Seneca · Stoic Philosopher</p>
+        <blockquote>"It is not that I'm so smart, it's just that I stay with problems longer."</blockquote>
+        <p class="card-author">— Letters to Lucilius (attr.)</p>
+        <p class="card-insight">Overwhelm often comes from trying to solve everything at once in your head. Seneca prescribed simple persistence: don't solve everything, just don't abandon what's in front of you. Sit with the hard thing a little longer before declaring it impossible.</p>
+      </div>
+
+      <div class="card tao">
+        <p class="card-source">Lao Tzu · Tao Te Ching</p>
+        <blockquote>"Do you have the patience to wait until your mud settles and the water is clear?"</blockquote>
+        <p class="card-insight">Taoism's core insight on overwhelm: you cannot think your way out of a stirred mind. Action taken from a turbulent state makes things worse. Sometimes the most productive thing is to pause, breathe, and let clarity come — like sediment settling in still water. You don't have to fix everything today.</p>
+      </div>
+
+      <div class="card zen">
+        <p class="card-source">Shunryu Suzuki · Zen Mind, Beginner's Mind</p>
+        <blockquote>"In the beginner's mind there are many possibilities, but in the expert's mind there are few."</blockquote>
+        <p class="card-insight">Overwhelm often comes from being an expert who knows how hard everything is. Try returning to beginner's mind: what if you knew nothing about how hard this was supposed to be? What would you try? This isn't naive — it's a deliberate loosening of the rigidity that makes everything feel impossible.</p>
+      </div>
+
+      <div class="card stoic">
+        <p class="card-source">Marcus Aurelius · Meditations</p>
+        <blockquote>"Confine yourself to the present."</blockquote>
+        <p class="card-insight">Three words. The anxiety of overwhelm is almost always about future tasks, not the current one. Your nervous system cannot distinguish between imagined future stress and present stress — it reacts to both. Marcus's prescription: return to now. What is the one thing in front of you, right now?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIFFICULT PEOPLE -->
+  <div class="section" id="people">
+    <div class="section-header">
+      <p class="section-label">Stoicism · Buddhism · Zen</p>
+      <h2 class="section-title">Dealing with<br>difficult people</h2>
+      <p class="section-intro">The person who drains you, the colleague who frustrates, the interaction that leaves you depleted. These reframes won't make them easier — but they'll make you more free.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card stoic">
+        <p class="card-source">Marcus Aurelius · Meditations, Book II</p>
+        <blockquote>"When you wake up in the morning, tell yourself: the people I deal with today will be meddling, ungrateful, arrogant, dishonest, jealous, and surly... But I have seen the beauty of good, and the ugliness of evil, and have recognized that the wrongdoer has a nature related to my own."</blockquote>
+        <p class="card-insight">Marcus wasn't a cynic — he was inoculating himself. Start the day expecting difficulty and you'll be less destabilized when it arrives. More importantly: the difficult person shares your nature. They're not other. They're confused, scared, or hurting in a way you can't see. You don't have to like them to extend them basic humanity.</p>
+      </div>
+
+      <div class="card buddhist">
+        <p class="card-source">Thich Nhat Hanh · Buddhist Teacher</p>
+        <blockquote>"Understanding is love's other name. If you don't understand, you can't love."</blockquote>
+        <p class="card-insight">The difficult person is almost never difficult for fun. They're operating from their own fears, wounds, and pressures. You don't have to go deep — just ask: what might this person be carrying that makes them act this way? Understanding doesn't excuse behavior. But it removes the sting from the story you're telling about them.</p>
+      </div>
+
+      <div class="card stoic">
+        <p class="card-source">Epictetus · Enchiridion</p>
+        <blockquote>"If someone succeeds in provoking you, realize that your mind is complicit in the provocation."</blockquote>
+        <p class="card-insight">Harsh — and true. No one can make you angry without your cooperation. This isn't victim-blaming; it's power-claiming. The moment you feel reactive, ask: am I choosing to be provoked here? You almost always have more choice in that moment than it feels like.</p>
+      </div>
+
+      <div class="card zen">
+        <p class="card-source">Zen Teaching</p>
+        <blockquote>"If you meet the Buddha on the road, kill him."</blockquote>
+        <p class="card-author">— Linji Yixuan</p>
+        <p class="card-insight">This koan means: don't put anyone on a pedestal, and don't let anyone else's opinion of you — positive or negative — become your anchor. The difficult person's assessment of you is just their current story about you. It is not the truth. Release the need for their approval or understanding.</p>
+      </div>
+
+      <div class="card buddhist">
+        <p class="card-source">Pema Chödrön · Buddhist Teacher</p>
+        <blockquote>"The most fundamental aggression to ourselves, the most fundamental harm we can do to ourselves, is to remain ignorant by not having the courage to look at ourselves honestly and gently."</blockquote>
+        <p class="card-insight">When someone bothers us most, they're often reflecting something back. The irritation is data. Before deciding the other person is the entire problem, ask: is any part of what's bothering me about them, something I'm also doing or fearing in myself?</p>
+      </div>
+
+      <div class="card stoic">
+        <p class="card-source">Marcus Aurelius · Meditations</p>
+        <blockquote>"The best revenge is not to be like your enemy."</blockquote>
+        <p class="card-insight">You cannot win by becoming what frustrated you. The moment you respond with the same dismissiveness, hostility, or pettiness you received, they've already won. Your character is the only thing that remains entirely yours. Protect it more than anything else.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOT BEING PRESENT -->
+  <div class="section" id="presence">
+    <div class="section-header">
+      <p class="section-label">Zen · Buddhism · Mindfulness</p>
+      <h2 class="section-title">When you're not<br>present enough</h2>
+      <p class="section-intro">Half-in on a conversation. Mind three steps ahead. Scrolling while eating. These aren't character flaws — they're habits. These bring you back.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card zen">
+        <p class="card-source">Thich Nhat Hanh · The Miracle of Mindfulness</p>
+        <blockquote>"Wash the dishes to wash the dishes, not to get clean dishes."</blockquote>
+        <p class="card-insight">Presence isn't about meditation cushions. It's about the quality of attention you bring to whatever you're doing. Nhat Hanh's lesson: stop treating ordinary moments as obstacles between you and some better moment. The washing is the point. The conversation is the point. This meeting is the point. Not what comes after.</p>
+      </div>
+
+      <div class="card zen">
+        <p class="card-source">Zen Proverb</p>
+        <blockquote>"When walking, walk. When eating, eat."</blockquote>
+        <p class="card-insight">Perhaps the most radical instruction in a distracted world: do one thing, entirely. Not because multitasking is inefficient (it is), but because a life made of fractured attention is a life only partially lived. Right now, you're reading this. Just be reading this.</p>
+      </div>
+
+      <div class="card buddhist">
+        <p class="card-source">Jon Kabat-Zinn · Mindfulness Teacher</p>
+        <blockquote>"You can't stop the waves, but you can learn to surf."</blockquote>
+        <p class="card-insight">You won't eliminate distraction, future-thinking, or mind-wandering. The mind wanders — that's what minds do. The practice isn't the absence of wandering; it's the moment of noticing you've wandered and returning. That return is the practice. Do it a hundred times a day without judgment.</p>
+      </div>
+
+      <div class="card zen">
+        <p class="card-source">Shunryu Suzuki</p>
+        <blockquote>"Each moment is absolute, alive, and significant."</blockquote>
+        <p class="card-insight">When you're absent from a moment, you're making a quiet judgment that it doesn't deserve your full attention. But Suzuki's point is that every moment is complete in itself — it won't come again. Not the good ones, not the boring ones, not the hard ones. Each one is, right now, the only moment there is.</p>
+      </div>
+
+      <div class="card tao">
+        <p class="card-source">Lao Tzu · Tao Te Ching, Ch. 16</p>
+        <blockquote>"Return to the root is called stillness."</blockquote>
+        <p class="card-insight">Taoism describes presence not as a discipline but as returning to your natural state. The noise, plans, and anxious future-thinking are additions — overlays on a quieter nature. You're not constructing stillness; you're removing what covers it. Take one breath. Feel your feet on the floor. That's already it.</p>
+      </div>
+
+      <div class="card buddhist">
+        <p class="card-source">Rumi · Sufi Poet &amp; Mystic</p>
+        <blockquote>"Out beyond ideas of wrongdoing and rightdoing, there is a field. I'll meet you there."</blockquote>
+        <p class="card-insight">When you can't be present, it's often because you're in a story — about what should be different, who's wrong, what needs to happen. Rumi invites you beyond the story to direct experience: the sensations in your body, the sounds in the room, the breath. No narrative required.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAILURE & SETBACKS -->
+  <div class="section" id="failure">
+    <div class="section-header">
+      <p class="section-label">Stoicism · Existentialism · Buddhism</p>
+      <h2 class="section-title">Failure, loss<br>&amp; hard setbacks</h2>
+      <p class="section-intro">Something didn't work. A relationship frayed. A goal missed. These aren't prescriptions to feel better fast — they're company for the hard truth that failure is the texture of a real life.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card existential">
+        <p class="card-source">Albert Camus · The Myth of Sisyphus</p>
+        <blockquote>"One must imagine Sisyphus happy."</blockquote>
+        <p class="card-insight">Sisyphus rolls his boulder up the mountain for eternity — it always rolls back. Camus says: this is the human condition, and Sisyphus is not defeated by it. The struggle itself is the meaning. The boulder rolling back doesn't negate what was built. You built something. You'll build again. That's not tragedy. That's life.</p>
+      </div>
+
+      <div class="card stoic">
+        <p class="card-source">Epictetus · Discourses</p>
+        <blockquote>"Seek not that the things which happen should happen as you wish; but wish the things which happen to be as they are, and you will have a tranquil flow of life."</blockquote>
+        <p class="card-insight">Epictetus was a slave. He had no external freedom whatsoever, and he became one of antiquity's greatest teachers of inner freedom. The setback you're experiencing cannot be undone. The suffering question is: are you fighting the reality of what happened, or are you working with it? You can only build from where you are.</p>
+      </div>
+
+      <div class="card buddhist">
+        <p class="card-source">Buddhist Teaching · The Second Arrow</p>
+        <blockquote>"Pain is inevitable. Suffering is optional."</blockquote>
+        <p class="card-insight">The Buddha's teaching of the two arrows: the first arrow is the painful event itself. The second arrow is what you do to yourself afterward — the self-judgment, the replay, the "I should have known better." The first arrow cannot be avoided. The second one, you choose. Put the second arrow down.</p>
+      </div>
+
+      <div class="card existential">
+        <p class="card-source">Viktor Frankl · Man's Search for Meaning</p>
+        <blockquote>"When we are no longer able to change a situation, we are challenged to change ourselves."</blockquote>
+        <p class="card-insight">Frankl survived the Nazi concentration camps. His entire psychological framework — logotherapy — was born from the observation that even in total deprivation, humans can choose the meaning they assign to their suffering. You cannot always change what happened. You can always choose how to carry it.</p>
+      </div>
+
+      <div class="card stoic">
+        <p class="card-source">Marcus Aurelius · Meditations</p>
+        <blockquote>"The impediment to action advances action. What stands in the way becomes the way."</blockquote>
+        <p class="card-insight">Ryan Holiday later called this "The Obstacle is the Way." Marcus wasn't being glib. He'd faced constant obstacles as emperor and genuinely believed — and practiced — that the problem was always also the path. What is this setback teaching you? What has it forced you to see?</p>
+      </div>
+
+      <div class="card tao">
+        <p class="card-source">Lao Tzu · Tao Te Ching</p>
+        <blockquote>"Returning to the source is stillness, which is the way of nature."</blockquote>
+        <p class="card-insight">Taoism doesn't see failure and success as opposites — it sees them as seasons. Winter is not a failed summer. The low point you're in is part of the cycle, not evidence of your permanent character. This too will turn. The Tao always returns.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANXIETY & CONTROL -->
+  <div class="section" id="anxiety">
+    <div class="section-header">
+      <p class="section-label">Stoicism · Buddhism · Taoism</p>
+      <h2 class="section-title">Anxiety &amp; the<br>need to control</h2>
+      <p class="section-intro">The future is pulling you out of the present. You're trying to prevent something that might not happen. These teachings are about the one freedom no situation can take from you.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card stoic">
+        <p class="card-source">Epictetus · Enchiridion, Opening Line</p>
+        <blockquote>"Some things are in our control and others not. Things in our control are opinion, pursuit, desire, aversion. Things not in our control: body, reputation, command, and in one word, whatever are not our own actions."</blockquote>
+        <p class="card-insight">The Stoic Dichotomy of Control. Draw a line down the middle of a page: what is within my power, and what is not? Anxiety almost always lives on the right side of that line — the column you can't control. Return to the left side. Work only with what is yours.</p>
+      </div>
+
+      <div class="card buddhist">
+        <p class="card-source">Pema Chödrön · When Things Fall Apart</p>
+        <blockquote>"We think that the point is to pass the test or overcome the problem, but the truth is that things don't really get solved. They come together and they fall apart."</blockquote>
+        <p class="card-insight">The anxiety of control comes from believing there's a stable state you'll reach if you just manage things correctly. Buddhism calls this the fundamental misunderstanding. Impermanence isn't the problem — it's the nature of everything. When you stop fighting it, a different kind of ease becomes available.</p>
+      </div>
+
+      <div class="card tao">
+        <p class="card-source">Lao Tzu · Tao Te Ching</p>
+        <blockquote>"Nature does not hurry, yet everything is accomplished."</blockquote>
+        <p class="card-insight">Wu wei — effortless action. Taoism observes that the natural world doesn't strain, yet seasons turn, rivers carve canyons, life grows. The anxiety of straining to control outcomes often produces less than trusting the natural unfolding of things you've set in motion. You've done your work. Trust it.</p>
+      </div>
+
+      <div class="card stoic">
+        <p class="card-source">Seneca · On the Shortness of Life</p>
+        <blockquote>"We suffer more often in imagination than in reality."</blockquote>
+        <p class="card-insight">Name the worst case you're imagining. Now ask: is this happening right now, or am I projecting it into a future that may never arrive? Most anxiety is about a future that doesn't exist yet. You're experiencing real pain about an imagined event. Come back to what's actually in front of you today.</p>
+      </div>
+
+      <div class="card zen">
+        <p class="card-source">Zen Teaching</p>
+        <blockquote>"A man chasing two rabbits catches neither."</blockquote>
+        <p class="card-insight">Anxiety multiplies when we're trying to secure several futures at once. Your nervous system cannot hold more than one present. Pick the one thing that matters most right now. Do that thing completely. The other rabbits will either wait or reveal themselves as not worth chasing.</p>
+      </div>
+
+      <div class="card buddhist">
+        <p class="card-source">Thich Nhat Hanh</p>
+        <blockquote>"Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor."</blockquote>
+        <p class="card-insight">The anxious feeling is not you — it's a weather system passing through. You are the sky, not the cloud. You don't have to fix the cloud or believe everything it tells you. Notice it. Breathe. It will move.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE MANTRAS -->
+  <div class="section" id="mantras">
+    <div class="section-header">
+      <p class="section-label">Across Traditions</p>
+      <h2 class="section-title">Core mantras<br>for any moment</h2>
+      <p class="section-intro">Short enough to hold in a single breath. These are the ones to memorize — for the moments when you don't have time to read.</p>
+    </div>
+
+    <div class="mantra-grid">
+      <div class="mantra-card highlight">
+        <p class="mantra-text">"This too shall pass."</p>
+        <p class="mantra-meta">Persian · Ancient Proverb</p>
+      </div>
+      <div class="mantra-card">
+        <p class="mantra-text">"It is what it is. What will I do with it?"</p>
+        <p class="mantra-meta">Stoic Reframe</p>
+      </div>
+      <div class="mantra-card">
+        <p class="mantra-text">"Not my circus, not my monkeys."</p>
+        <p class="mantra-meta">Polish Proverb · On Releasing Others</p>
+      </div>
+      <div class="mantra-card">
+        <p class="mantra-text">"The present moment always will have been."</p>
+        <p class="mantra-meta">Existential · On Permanence of Now</p>
+      </div>
+      <div class="mantra-card">
+        <p class="mantra-text">"What is the one thing I can do right now?"</p>
+        <p class="mantra-meta">Stoic Action · Against Overwhelm</p>
+      </div>
+      <div class="mantra-card">
+        <p class="mantra-text">"I am not my thoughts. I am the one observing them."</p>
+        <p class="mantra-meta">Buddhist · Mindfulness</p>
+      </div>
+      <div class="mantra-card">
+        <p class="mantra-text">"Begin again."</p>
+        <p class="mantra-meta">Meditation Instruction · Sharon Salzberg</p>
+      </div>
+      <div class="mantra-card">
+        <p class="mantra-text">"The obstacle is the way."</p>
+        <p class="mantra-meta">Marcus Aurelius · Stoicism</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 class="sub-heading">Reflection questions — ask yourself these</h3>
+    <div class="prompts">
+      <div class="prompt-item">
+        <span class="prompt-num">1</span>
+        <div>
+          <p class="prompt-text">Will this matter in five years? If not, how much energy does it deserve today?</p>
+          <p class="prompt-source">Stoic perspective test</p>
+        </div>
+      </div>
+      <div class="prompt-item">
+        <span class="prompt-num">2</span>
+        <div>
+          <p class="prompt-text">What is within my control right now, and what isn't? Am I spending energy on the wrong column?</p>
+          <p class="prompt-source">Epictetus · Dichotomy of Control</p>
+        </div>
+      </div>
+      <div class="prompt-item">
+        <span class="prompt-num">3</span>
+        <div>
+          <p class="prompt-text">What story am I telling about this situation? Is there another story that is equally true?</p>
+          <p class="prompt-source">Cognitive reframing · Cognitive Therapy</p>
+        </div>
+      </div>
+      <div class="prompt-item">
+        <span class="prompt-num">4</span>
+        <div>
+          <p class="prompt-text">If a good friend described this situation to me, what would I tell them?</p>
+          <p class="prompt-source">Self-compassion — Kristin Neff</p>
+        </div>
+      </div>
+      <div class="prompt-item">
+        <span class="prompt-num">5</span>
+        <div>
+          <p class="prompt-text">What is the most useful thing I can do with the next ten minutes?</p>
+          <p class="prompt-source">Stoic action focus</p>
+        </div>
+      </div>
+      <div class="prompt-item">
+        <span class="prompt-num">6</span>
+        <div>
+          <p class="prompt-text">Am I responding to what's actually happening, or to what I imagine might happen?</p>
+          <p class="prompt-source">Mindfulness · Buddhist teaching</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET PRACTICE -->
+  <div class="section" id="breath">
+    <div class="section-header">
+      <p class="section-label">Practice · Not Just Theory</p>
+      <h2 class="section-title">A three-minute<br>reset</h2>
+      <p class="section-intro">Reading wisdom is one thing. Embodying it takes a moment of actual stillness. Use this when you're in the middle of it and need to come back to yourself.</p>
+    </div>
+
+    <div class="breath-box" id="breathBox">
+      <div class="breath-ring contract" id="breathRing">
+        <span class="breath-label" id="breathLabel">ready</span>
+      </div>
+      <p class="breath-instruction" id="breathInstruction">4-7-8 breathing · a clinically-supported pattern for calming the nervous system</p>
+      <button class="breath-btn" id="breathBtn" onclick="startBreath()">Begin</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 class="sub-heading">Three things to do right now</h3>
+    <div class="cards">
+      <div class="card">
+        <p class="card-source">Step One · 60 Seconds</p>
+        <blockquote>"Name what you're feeling."</blockquote>
+        <p class="card-insight">Not judge it. Not fix it. Just name it. Research by neuroscientist Matthew Lieberman found that labeling an emotion — "I feel overwhelmed," "I feel frustrated" — reduces activity in the amygdala (your alarm system) and increases activity in your prefrontal cortex. Naming it literally calms the brain.</p>
+      </div>
+      <div class="card">
+        <p class="card-source">Step Two · 2 Minutes</p>
+        <blockquote>"Feel your feet on the floor."</blockquote>
+        <p class="card-insight">This isn't metaphor. Press your feet into the ground. Feel the chair beneath you. Notice three sounds you can hear right now. This is "grounding" — a somatic technique that brings your nervous system out of its fight-or-flight loop and back into the present moment. Your body is always in the present. Let it lead you there.</p>
+      </div>
+      <div class="card">
+        <p class="card-source">Step Three · Ongoing</p>
+        <blockquote>"Choose one small true thing to do next."</blockquote>
+        <p class="card-insight">Not the solution to everything. Just the next honest action available to you. A message to send. A task to close. A walk around the block. Action is the exit from overwhelm — but only small, specific action. Not "fix everything." Just: what is the one real thing I can do in the next ten minutes?</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 class="sub-heading">Wisdom for the body</h3>
+    <div class="two-col">
+      <div class="quote-block">
+        <blockquote>"Take rest; a field that has rested gives a bountiful crop."</blockquote>
+        <p class="attr">— Ovid</p>
+      </div>
+      <div class="quote-block">
+        <blockquote>"Almost everything will work again if you unplug it for a few minutes — including you."</blockquote>
+        <p class="attr">— Anne Lamott</p>
+      </div>
+      <div class="quote-block">
+        <blockquote>"In the middle of difficulty lies opportunity."</blockquote>
+        <p class="attr">— Albert Einstein</p>
+      </div>
+      <div class="quote-block">
+        <blockquote>"You don't have to see the whole staircase, just take the first step."</blockquote>
+        <p class="attr">— Martin Luther King Jr.</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>A personal reference · Return whenever you need it</p>
+  <span class="footer-mark">reset.</span>
+</footer>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('visible');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 4-7-8 breathing exercise
+  let breathInterval = null;
+  let breathPhase = 0;
+  const phases = [
+    { label: 'inhale', duration: 4, instruction: 'breathe in slowly through your nose' },
+    { label: 'hold', duration: 7, instruction: 'hold gently' },
+    { label: 'exhale', duration: 8, instruction: 'release through your mouth' },
+  ];
+  let phaseTimeout = null;
+  let cycleCount = 0;
+
+  function startBreath() {
+    const btn = document.getElementById('breathBtn');
+    if (btn.textContent === 'Stop') {
+      stopBreath();
+      return;
+    }
+    btn.textContent = 'Stop';
+    breathPhase = 0;
+    cycleCount = 0;
+    runPhase();
+  }
+
+  function runPhase() {
+    const ring = document.getElementById('breathRing');
+    const label = document.getElementById('breathLabel');
+    const instr = document.getElementById('breathInstruction');
+    const phase = phases[breathPhase];
+
+    label.textContent = phase.label;
+    instr.textContent = phase.instruction;
+
+    ring.className = 'breath-ring';
+    void ring.offsetWidth;
+    if (phase.label === 'inhale') {
+      ring.style.transition = `transform ${phase.duration}s ease-in-out, opacity 1s`;
+      ring.classList.add('expand');
+    } else if (phase.label === 'exhale') {
+      ring.style.transition = `transform ${phase.duration}s ease-in-out, opacity 1s`;
+      ring.classList.add('contract');
+    } else {
+      ring.style.transition = 'none';
+      ring.classList.add('expand');
+    }
+
+    phaseTimeout = setTimeout(() => {
+      breathPhase = (breathPhase + 1) % phases.length;
+      if (breathPhase === 0) cycleCount++;
+      if (cycleCount >= 4) { stopBreath(); return; }
+      runPhase();
+    }, phase.duration * 1000);
+  }
+
+  function stopBreath() {
+    clearTimeout(phaseTimeout);
+    const ring = document.getElementById('breathRing');
+    const label = document.getElementById('breathLabel');
+    const instr = document.getElementById('breathInstruction');
+    const btn = document.getElementById('breathBtn');
+    ring.className = 'breath-ring contract';
+    label.textContent = 'done';
+    instr.textContent = 'take a moment to notice how you feel';
+    btn.textContent = 'Begin again';
+    btn.onclick = () => { btn.textContent = 'Begin'; btn.onclick = startBreath; startBreath(); };
+  }
+</script>
+</body>
+</html>
